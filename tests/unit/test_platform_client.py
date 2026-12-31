@@ -114,6 +114,14 @@ async def test_kinds_are_not_interchangeable(platform: Platform) -> None:
         await platform.verifier.verify_user(platform.token(user=True, sub="telegram:7"))
 
 
+async def test_each_kind_needs_its_own_audience(platform: Platform) -> None:
+    """A person's token for another product also has `wanger-platform`; that must not be enough."""
+    with pytest.raises(VerificationFailed, match="InvalidAudienceError"):
+        await platform.verifier.verify_user(platform.token(user=True, aud=["wanger-platform"]))
+    with pytest.raises(VerificationFailed, match="InvalidAudienceError"):
+        await platform.verifier.verify_service(platform.token(user=False, aud=["product:ai"]))
+
+
 async def test_other_algorithms_and_garbage(platform: Platform) -> None:
     unsigned = jwt.encode({"sub": USER}, "", algorithm="none", headers={"typ": "at+jwt", "kid": "k1"})
     shared = jwt.encode({"sub": USER}, "x" * 32, algorithm="HS256", headers={"typ": "at+jwt", "kid": "k1"})
