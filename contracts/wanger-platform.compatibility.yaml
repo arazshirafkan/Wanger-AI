@@ -1,0 +1,70 @@
+contract:
+  name: Wanger Platform API
+  repository: arazshirafkan/Wanger-platform
+  authoritative_branch: main
+  authoritative_file: contracts/openapi.json
+  inspected_at: "2026-12-31"
+  openapi_version: "3.1.0"
+  api_version: "0.1.0"
+  inspected_blob_sha: "9e83b5d2fac4a924a78ac4f6480fc3337ee240f1"
+  policy: "Platform repository is authoritative; this manifest is a consumer baseline, not a copied API specification."
+
+ownership:
+  platform:
+    - identity_and_oidc
+    - canonical_user_ids
+    - product_registration_and_service_credentials
+    - plans_entitlements_limits
+    - credits_and_append_only_ledger
+    - shared_notifications_support_status_analytics
+  wanger_ai:
+    - model_adapters_and_routing
+    - prompts_and_versions
+    - ai_memory_and_rag
+    - agents_and_tool_execution
+    - mcp_integrations
+    - ai_evaluation_and_benchmarks
+    - technical_ai_usage_telemetry
+
+observed_paths:
+  oidc_discovery: "GET /.well-known/openid-configuration"
+  jwks: "GET /.well-known/jwks.json"
+  token: "POST /oauth/token"
+  current_user: "GET /v1/me"
+  public_products: "GET /v1/products"
+  entitlement_check: "POST /v1/entitlements/check"
+  credits_consume: "POST /v1/credits/consume"
+  credits_refund: "POST /v1/credits/refund"
+  usage_record: "POST /v1/usage"
+
+observed_conventions:
+  errors:
+    envelope: "error"
+    stable_machine_code: "error.code"
+    request_id: "error.request_id"
+  pagination:
+    limit: "limit"
+    cursor: "cursor"
+  mutations:
+    idempotency_required_for:
+      - credit_consume
+      - credit_refund
+      - usage_record
+      - message_mutations
+
+identity_design_to_verify:
+  algorithm: ES256
+  access_token_lifetime: "10 minutes"
+  refresh_tokens: "rotating"
+  issuer: null
+  audience: null
+  canonical_subject_claim: null
+  registered_product_slug: null
+  service_scopes: []
+
+integration_blockers:
+  - production_issuer_and_base_url_not_verified
+  - wanger_ai_product_registration_and_credentials_not_created
+  - exact_jwt_claims_and_audience_not_verified
+  - webhook_signature_and_account_deletion_contract_not_verified
+  - platform_deployed_operational_state_not_verified
