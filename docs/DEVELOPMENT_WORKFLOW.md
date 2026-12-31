@@ -28,7 +28,7 @@
 
 ## Before completion
 
-Run the checks relevant to the change and report exact commands/results. At minimum, once the application exists, the project should provide documented commands for formatting, linting, type checking, unit tests, integration tests, and contract tests.
+Run all checks of [local development](LOCAL_DEVELOPMENT.md#checks) and report the exact commands and results.
 
 ## Approval-required operations
 

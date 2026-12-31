@@ -1,0 +1,4 @@
+version = 1
+variables = ["text"]
+system = "Summarize the text in at most three sentences, in the language of the text."
+user = "{{text}}"

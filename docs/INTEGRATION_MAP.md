@@ -15,6 +15,7 @@ This map prevents Wanger AI from absorbing capabilities already owned elsewhere.
 - Wanger AI calls Wanger Platform through its public contracts; it does not access Platform's database.
 - Product-specific business data stays in the product that owns it.
 - AI memory is opt-in and scoped; it is not a hidden copy of product databases.
+- For an AI operation only Wanger AI asks the Platform to consume or refund credits; the product does not charge for it again (ADR-0005).
 - Platform identity does not imply that Wanger AI automatically receives every product's data.
 - Sensitive products must not send sensitive domain data to AI unless a separate explicit product/legal/security decision authorizes it.
 - Offline-capable products must preserve their documented offline behavior; Wanger AI availability must not become an accidental hard dependency for unrelated features.

@@ -30,6 +30,7 @@ observed_paths:
   oidc_discovery: "GET /.well-known/openid-configuration"
   jwks: "GET /.well-known/jwks.json"
   token: "POST /oauth/token"
+  introspection: "POST /oauth/introspect"
   current_user: "GET /v1/me"
   public_products: "GET /v1/products"
   entitlement_check: "POST /v1/entitlements/check"
@@ -52,19 +53,31 @@ observed_conventions:
       - usage_record
       - message_mutations
 
-identity_design_to_verify:
+# Read in the Platform's code at commit c167047 and tried on a throw-away local copy. Not verified on a deployment.
+identity:
   algorithm: ES256
+  token_type_header: "at+jwt"
   access_token_lifetime: "10 minutes"
   refresh_tokens: "rotating"
-  issuer: null
-  audience: null
-  canonical_subject_claim: null
-  registered_product_slug: null
-  service_scopes: []
+  issuer: "the Platform's own WP_PUBLIC_URL; no production address exists yet"
+  user_token:
+    audience: ["wanger-platform", "product:<slug>"]
+    subject: "sub, the Platform user UUID"
+    marker: "has sid"
+  service_token:
+    audience: ["wanger-platform"]
+    marker: "has no sid"
+  planned_product_slug: ai  # not registered yet
+  service_scopes: ["entitlements:read", "credits:consume"]
+
+webhooks:
+  signature_header: "Wanger-Signature: t=<unix time>,v1=<hex HMAC-SHA256 of 't.body'>"
+  consumed_events: ["user.deleted"]
+  delivery: "at least once"
 
 integration_blockers:
   - production_issuer_and_base_url_not_verified
   - wanger_ai_product_registration_and_credentials_not_created
-  - exact_jwt_claims_and_audience_not_verified
-  - webhook_signature_and_account_deletion_contract_not_verified
+  - replay_protection_for_two_tokens_missing
+  - delegation_for_bots_missing
   - platform_deployed_operational_state_not_verified

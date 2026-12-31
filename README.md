@@ -2,9 +2,30 @@
 
 **Independent AI infrastructure for the Wanger ecosystem.**
 
-Wanger AI is being designed as a provider-agnostic, secure, modular AI platform. Its scope includes model routing, prompts, memory, RAG, agents, tools/MCP, evaluation, and AI technical telemetry.
+Wanger AI is being designed as a provider-agnostic, secure, modular AI platform. Version 0.1 has the model gateway, versioned prompts, access rules, technical usage records, the Platform adapter and evaluation. Memory, RAG, agents and tools/MCP are planned and not built.
 
 It is deliberately separate from [Wanger Platform](https://github.com/arazshirafkan/Wanger-platform), which remains the system of record for Wanger ID/OIDC, canonical user identity, product registration and credentials, plans, entitlements, credits, and shared product services.
+
+## Try it
+
+With Python 3.13, [uv](https://docs.astral.sh/uv/) and a local PostgreSQL 16, see [local development](docs/LOCAL_DEVELOPMENT.md):
+
+```bash
+uv sync --locked
+export WAI_ENVIRONMENT=development WAI_PLATFORM_MODE=mock
+export WAI_DATABASE_URL=postgresql://wanger_ai:wanger_ai@127.0.0.1:5432/wanger_ai
+uv run wanger-ai migrate
+uv run wanger-ai serve
+curl -s 127.0.0.1:8000/api/v1/generations -H 'Authorization: Bearer mock-service-a' \
+  -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"Hello"}]}'
+```
+
+The answer comes from a mock model with a mock identity. No account, key or internet connection is used.
+
+## Guides
+
+[Architecture](docs/ARCHITECTURE.md) · [Local development, configuration, database, tests](docs/LOCAL_DEVELOPMENT.md) ·
+[API](docs/API.md) · [Providers and prompts](docs/PROVIDERS_AND_PROMPTS.md) · [Security limits](docs/SECURITY_LIMITS.md)
 
 ## Start here
 
@@ -28,6 +49,6 @@ It is deliberately separate from [Wanger Platform](https://github.com/arazshiraf
 
 ## Current status
 
-This repository currently contains architecture, Claude Code rules, ownership boundaries, and an initial Platform API compatibility baseline. It does **not** yet contain an implemented AI runtime or production integration.
+Version 0.1 is a foundation for development and test. It **refuses to start** as staging or production, and it cannot be configured to call a cloud model. The reasons are in [security limits](docs/SECURITY_LIMITS.md).
 
 The Platform compatibility baseline was inspected from `arazshirafkan/Wanger-platform/contracts/openapi.json` on 2026-12-31. Always re-fetch the authoritative contract before implementing an integration.

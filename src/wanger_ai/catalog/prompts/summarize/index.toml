@@ -1,0 +1,7 @@
+id = "summarize"
+description = "Short summary of a given text"
+current = 2
+
+[checksums]
+1 = "1246d3f57b5c7b00dd28d7f922623e4d424a7f93eade60cb38f580bfc88952b0"
+2 = "83f5c46102b5950d6f62b017473e69950cb7434563bccde2eb7ff55005f77976"

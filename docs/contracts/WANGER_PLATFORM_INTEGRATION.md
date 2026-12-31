@@ -46,7 +46,8 @@ The following paths were present in the inspected Platform contract. Their reque
 |---|---|---|
 | OIDC discovery | `GET /.well-known/openid-configuration` | Resolve issuer and endpoint metadata |
 | Signing keys | `GET /.well-known/jwks.json` | Verify signed tokens |
-| Token endpoint | `POST /oauth/token` | OIDC token exchange/refresh; form-encoded body |
+| Token endpoint | `POST /oauth/token` | Grants `authorization_code`, `refresh_token` and `client_credentials`; form-encoded body. There is no RFC 8693 token exchange |
+| Introspection | `POST /oauth/introspect` | Is this token still active; form-encoded, for a confidential client of the same product |
 | Current user | `GET /v1/me` | User profile for authenticated user |
 | Public products | `GET /v1/products` | Public product catalog |
 | Entitlement check | `POST /v1/entitlements/check` | Request schema `CheckIn`; response `EntitlementOut` |
@@ -94,7 +95,7 @@ Wanger AI should preserve the upstream request ID in its internal trace context 
 
 The Platform documents signed webhooks and account export/deletion capabilities. However, event names, exact payloads, signature headers, retry schedule, replay guarantees, and deletion propagation semantics must be verified against the current implementation and contract before coding a consumer.
 
-Do not invent an event contract. Until verified, mark cross-product account deletion propagation as an integration blocker for production use of persistent personal memory.
+The signature and `user.deleted` were verified against the Platform code on 2026-12-31 and are recorded in the compatibility manifest. Do not invent anything beyond that. Until deletion is proven on a deployed Platform, mark cross-product account deletion propagation as an integration blocker for production use of persistent personal memory.
 
 Any Wanger AI deletion/export workflow must be idempotent and cover:
 - Memory records and embeddings.
@@ -118,10 +119,8 @@ Before changing Platform integration:
 ## 8. Not yet confirmed; do not assume
 
 - Production Platform base URL / issuer.
-- Wanger AI's registered product slug/client ID and issued service scopes.
-- Exact JWT claim names and audience rules for this product.
+- Registration of Wanger AI at a deployed Platform (planned slug: `ai`) and its credentials.
 - Whether Platform supports organization/workspace claims.
-- Exact webhook signing headers and account-deletion event payload.
 - Whether credit reservation/settlement exists; only consume/refund endpoints were observed.
 - Production availability, SLA, backup/restore status, and deployment configuration.
 

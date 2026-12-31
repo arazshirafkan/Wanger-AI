@@ -1,0 +1,6 @@
+id = "answer"
+description = "Short answer to one question"
+current = 1
+
+[checksums]
+1 = "99c27395acdf64974ab15fd97c5192dd8097450449e9ac4ee9959c3811448757"

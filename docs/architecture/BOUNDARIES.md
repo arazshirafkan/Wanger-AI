@@ -56,7 +56,9 @@ Wanger product SDKs / APIs
 - Wanger AI may create its own AI workspaces/projects and membership model only where required by AI-domain collaboration. Such IDs are local to Wanger AI and must not be represented as Platform organizations unless the Platform contract explicitly adds that concept.
 - Every memory, document, conversation, agent run, tool credential, and evaluation artifact must have an explicit ownership/scope model.
 - A product integration must identify both the registered calling product and the verified user context where applicable.
-- Never trust a client-provided user identifier as proof of identity.
+- Never trust a client-provided user identifier as proof of identity. A Telegram id is such an identifier.
+- Background services and bots act for themselves. They must not impersonate a user.
+- A valid token says who somebody is. Whether they may do something is a separate decision.
 
 ## 4. Data separation
 

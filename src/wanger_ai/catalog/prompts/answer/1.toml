@@ -1,0 +1,4 @@
+version = 1
+variables = ["question"]
+system = "Answer briefly, in the language of the question. Say so if you do not know."
+user = "{{question}}"
